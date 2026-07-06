@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: camel-demo
+  
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres 
+    #?useSSL=false&serverTimezone=UTC
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
