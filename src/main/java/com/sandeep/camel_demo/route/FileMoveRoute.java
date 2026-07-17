@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class FileMoveRoute extends RouteBuilder {
+
     @Override
     public void configure() throws Exception {
         from("file:input?noop=true")
@@ -14,4 +15,5 @@ public class FileMoveRoute extends RouteBuilder {
                 })
                 .to("file:output");
     }
+    
 }

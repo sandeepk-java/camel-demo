@@ -1,4 +1,3 @@
-HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
@@ -6,6 +5,7 @@ target/
 postgresql-scripts/
 .DS_Store
 app.log
+.src/main/resources/config/application-local.yml
 
 ### STS ###
 .apt_generated
