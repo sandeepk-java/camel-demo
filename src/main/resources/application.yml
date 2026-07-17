@@ -12,38 +12,7 @@ spring:
       password: postgres
       driver-class-name: org.postgresql.Driver
 
-    secondary:
-      url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-      driver-class-name: org.h2.Driver
-      username: sa
-      password: password
-      
-  h2:
-    console:
-      enabled: true
-
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
-
-  security:
-    oauth2:
-      client:
-        registration:
-          github:
-            client-id: ${GITHUB.CLIENT_ID}
-            client-secret: ${GITHUB.CLIENT_SECRET}
-          azure:
-            client-id: ${AZURE.CLIENT_ID}
-            client-secret: ${AZURE.CLIENT_SECRET}
-            scope:
-              - openid
-              - profile
-              - email
-              - offline_access
-            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
-            authorization-grant-type: authorization_code
-        provider:
-          azure:
-            issuer-uri: https://login.microsoftonline.com/${AZURE.TENANT_ID}/v2.0
