@@ -2,17 +2,36 @@ spring:
   application:
     name: camel-demo
   profiles:
-    active: local
-  
-  
+    active: local  
+    
   datasource:
     primary:
       url: jdbc:postgresql://localhost:5432/postgres #?useSSL=false&serverTimezone=UTC
       username: postgres
       password: postgres
       driver-class-name: org.postgresql.Driver
-
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ${GITHUB.CLIENT_ID}
+            client-secret: ${GITHUB.CLIENT_SECRET}
+          azure:
+            client-id: ${AZURE.CLIENT_ID}
+            client-secret: ${AZURE.CLIENT_SECRET}
+            client-name: Azure #Optional Property helps to show the name on the login page
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: 
+              - openid
+              - profile
+              - email
+              - offline_access
+        provider:
+          azure:
+            issuer-uri: https://login.microsoftonline.com/${AZURE.TENANT_ID}/v2.0
