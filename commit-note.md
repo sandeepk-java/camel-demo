@@ -78,3 +78,14 @@ security:
 ```
 4. OAuth2 Client gets configured automatically opens the dependency is added in classpath and properties are configured.
 5. You need to comment the WebSecurityConfig in order to run it.
+
+# feature/security -> feature/oauth-resource-server
+1. Updated POM.XML
+    Added oauth-resource-server dependency and removed oauth-client
+2. OAuthSecurityConfig
+    1. This is not required
+    2. But If you need to skip authentication for any pattern you need to add it. Also You can configure your jet claims here.
+3. SecurityConfiguration
+  Just a configuration properties file to read ignore-uri path
+4. GlobalExceptionHandler
+  ErrorHandler File

@@ -14,24 +14,43 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+  # cloud:
+  #   azure:
+  #     active-directory:
+  #       enabled: true
+  #       app-id-uri: api://${AZURE.CLIENT_ID}
+  #       credential:
+  #         client-id: ${AZURE.CLIENT_ID}
   security:
     oauth2:
-      client:
-        registration:
-          github:
-            client-id: ${GITHUB.CLIENT_ID}
-            client-secret: ${GITHUB.CLIENT_SECRET}
-          azure:
-            client-id: ${AZURE.CLIENT_ID}
-            client-secret: ${AZURE.CLIENT_SECRET}
-            client-name: Azure #Optional Property helps to show the name on the login page
-            authorization-grant-type: authorization_code
-            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
-            scope: 
-              - openid
-              - profile
-              - email
-              - offline_access
-        provider:
-          azure:
-            issuer-uri: https://login.microsoftonline.com/${AZURE.TENANT_ID}/v2.0
+      resourceserver:
+        jwt:
+          # issuer-uri: https://login.microsoftonline.com/${AZURE.TENANT_ID}/v2.0
+          issuer-uri: https://sts.windows.net/${AZURE.TENANT_ID}/
+      #    jwk-set-uri: https://login.microsoftonline.com/${AZURE.TENANT_ID}/discovery/v2.0/keys
+      # client:
+      #   registration:
+      #     github:
+      #       client-id: ${GITHUB.CLIENT_ID}
+      #       client-secret: ${GITHUB.CLIENT_SECRET}
+      #     azure:
+      #       client-id: ${AZURE.CLIENT_ID}
+      #       client-secret: ${AZURE.CLIENT_SECRET}
+      #       client-name: Azure #Optional Property helps to show the name on the login page
+      #       authorization-grant-type: authorization_code
+      #       redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+      #       scope: 
+      #         - openid
+      #         - profile
+      #         - email
+      #         - offline_access
+      #   provider:
+      #     azure:
+      #       issuer-uri: https://login.microsoftonline.com/${AZURE.TENANT_ID}/v2.0
+
+app:
+  security:
+    ignore-uri:
+      - /home/welcome
+      - /actuator/health
+      - /

@@ -1,5 +1,6 @@
 package com.sandeep.camel_demo.Controllers;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -13,13 +14,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class HomeController {
     
     @GetMapping("/welcome")
-    public String welcome() {
-        return "Welcome to Camel Demo Application!";
+    public ResponseEntity<String> welcome() {
+        return ResponseEntity.ok("Welcome to Camel Demo Application!");
     }
 
     @PostMapping("/message")
-    public String postMethodName(@RequestParam("message") String message) {    
-        return message;
+    public ResponseEntity<String> postMethodName(@RequestParam("message") String message) {    
+        return ResponseEntity.ok(message);
     }
     
 
